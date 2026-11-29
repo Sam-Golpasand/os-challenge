@@ -21,3 +21,9 @@ REP_PROB_PERCENT=20
 DELAY_US=600000
 PRIO_LAMBDA=1.5
 SEEDS="1111 2222 3333"
+
+# Make the logs folder and results.csv
+DIR=$(cd "$(dirname "$0")" && pwd)
+mkdir -p "$DIR/logs"
+CSV="$DIR/results.csv"
+[ -f "$CSV" ] || echo "threads,seed,reliability,score" > "$CSV"
