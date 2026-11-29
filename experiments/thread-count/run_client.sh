@@ -27,3 +27,12 @@ DIR=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$DIR/logs"
 CSV="$DIR/results.csv"
 [ -f "$CSV" ] || echo "threads,seed,reliability,score" > "$CSV"
+
+# Find the client program
+ARCH=$(uname -m)
+[ "$ARCH" = "aarch64" ] && ARCH=arm64
+CLIENT="$PATHTOCOMMON/$ARCH/bin/linux/client"
+if [ ! -x "$CLIENT" ]; then
+    echo "Client binary not found at $CLIENT" >&2
+    exit 1
+fi
