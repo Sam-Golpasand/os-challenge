@@ -7,3 +7,9 @@ We also wanted to preface the `tcpHandler.c` with the fact that a lot of the boi
 We did include the `lonesha256.h` in the utils file. This was done for local development reasons. I personally use a linux machine, so i didn't try to set up the vagrant VM until i wanted to test it. When i wanted to do so, I came accross so many difficulties, so it has actually not been tested in that enviourment. We will setup the test enviourment for the final submission. 
 
 If any libraries we aren't allowed to use is used, please let us know!
+
+## Experiments
+
+- `schedulers/` – Scheduler experiment (Sam Golpasand). Build with `make SCHED=<name>`.
+- `utils/cache.c` – Cache experiment (Magnus Bjergaard Dragheim).
+- `experiments/thread-count/` – Thread count experiment (Hashim Khurram). Build with `make THREADS=<n>`. See the README in that folder.
