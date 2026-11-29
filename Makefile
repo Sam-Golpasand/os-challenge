@@ -4,8 +4,8 @@ TARGET = server
 
 SCHED ?= prio
 
-# Number of worker threads (see experiments/thread-count). Default: 16
-THREADS ?= 16
+# Number of worker threads (see experiments/thread-count). Default: 8 (fastest in the experiment)
+THREADS ?= 8
 CFLAGS += -DCORE_COUNT=$(THREADS)
 
 UTIL_SRC  = $(wildcard utils/*.c)
