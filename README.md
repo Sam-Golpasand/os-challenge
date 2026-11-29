@@ -10,4 +10,6 @@ If any libraries we aren't allowed to use is used, please let us know!
 
 ## Experiments
 
+- `schedulers/` – Scheduler experiment (Sam Golpasand). Build with `make SCHED=<name>`.
+- `utils/cache.c` – Cache experiment (Magnus Bjergaard Dragheim).
 - `experiments/thread-count/` – Thread count experiment (Hashim Khurram). Build with `make THREADS=<n>`. See the README in that folder.
