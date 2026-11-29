@@ -13,7 +13,12 @@
 #include "cache.h"
 #include "schedulers/scheduler.h"
 
+// Number of worker threads in the pool. Can be overridden at compile time
+// (e.g. `make THREADS=4`), which is used by the thread-count experiment
+// in experiments/thread-count/.
+#ifndef CORE_COUNT
 #define CORE_COUNT 16
+#endif
 
 void *workerThread(void *arg) {
     (void)arg;
