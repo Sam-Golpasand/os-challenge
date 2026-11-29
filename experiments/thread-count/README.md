@@ -28,3 +28,8 @@ The example uses 4.
 3. When the client is done, stop the server with **Ctrl+C**.
 
 4. Go back to step 1 with the next number of threads.
+
+## Results
+
+- `results.csv` – the reliability and score for each run. A lower score is better.
+- `logs/` – the full client output for each run.
