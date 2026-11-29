@@ -36,3 +36,11 @@ if [ ! -x "$CLIENT" ]; then
     echo "Client binary not found at $CLIENT" >&2
     exit 1
 fi
+
+# Run the client once for each seed
+for SEED in $SEEDS; do
+    LOG="$DIR/logs/threads${THREADS}_seed${SEED}.txt"
+    echo ">>> threads=$THREADS seed=$SEED"
+    "$CLIENT" $SERVER $PORT $SEED $TOTAL $START $DIFFICULTY \
+        $REP_PROB_PERCENT $DELAY_US $PRIO_LAMBDA > "$LOG"
+done
