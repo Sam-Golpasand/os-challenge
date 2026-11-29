@@ -1,0 +1,23 @@
+#!/bin/sh
+#
+# Run this on the client VM.
+# It runs the client 3 times and saves the scores in results.csv.
+#
+# How to use:
+#     sh experiments/thread-count/run_client.sh 4
+# Use the same number of threads as the server.
+
+THREADS=${1:?usage: run_client.sh <threads>}
+
+# Same settings as run-client-final.sh, but only 100 requests so it is faster.
+# The seeds are fixed, so every test gets the same requests.
+PATHTOCOMMON=/home/vagrant/os-challenge-common
+SERVER=192.168.101.10
+PORT=5003
+TOTAL=100
+START=0
+DIFFICULTY=30000000
+REP_PROB_PERCENT=20
+DELAY_US=600000
+PRIO_LAMBDA=1.5
+SEEDS="1111 2222 3333"
