@@ -43,4 +43,10 @@ for SEED in $SEEDS; do
     echo ">>> threads=$THREADS seed=$SEED"
     "$CLIENT" $SERVER $PORT $SEED $TOTAL $START $DIFFICULTY \
         $REP_PROB_PERCENT $DELAY_US $PRIO_LAMBDA > "$LOG"
+
+    # Get the reliability and score from the last line of the output
+    RELIABILITY=$(grep "^Results:" "$LOG" | tail -1 | awk '{print $2}')
+    SCORE=$(grep "^Results:" "$LOG" | tail -1 | awk '{print $3}')
+    echo "    reliability=$RELIABILITY score=$SCORE"
+    echo "$THREADS,$SEED,$RELIABILITY,$SCORE" >> "$CSV"
 done
