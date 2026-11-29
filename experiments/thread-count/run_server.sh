@@ -12,4 +12,6 @@ PORT=${2:-5003}
 
 make clean > /dev/null
 make THREADS="$THREADS" || exit 1
+
+echo "Server built with $THREADS worker threads, listening on port $PORT"
 exec ./server "$PORT"
