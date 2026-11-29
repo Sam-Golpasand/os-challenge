@@ -4,6 +4,10 @@ TARGET = server
 
 SCHED ?= prio
 
+# Number of worker threads (see experiments/thread-count). Default: 16
+THREADS ?= 16
+CFLAGS += -DCORE_COUNT=$(THREADS)
+
 UTIL_SRC  = $(wildcard utils/*.c)
 SCHED_SRC = schedulers/$(SCHED).c
 SRC       = main.c $(UTIL_SRC) $(SCHED_SRC)
