@@ -75,3 +75,30 @@ int schedulerPop(Request *out, int batchSize) {
     pthread_mutex_unlock(&lock);
     return 1;
 }
+
+int schedulerTryPush(Request request) {
+    int pIndex = request.priority - 1;
+
+    pthread_mutex_lock(&lock);
+
+    // Check if the queue is full
+    if (priorityQueue[pIndex].count == QUEUE_CAPACITY) {
+        pthread_mutex_unlock(&lock);
+        return 0;
+    }
+
+    // Add the request to the queue
+    priorityQueue[pIndex].queue[priorityQueue[pIndex].tail] = request;
+
+    priorityQueue[pIndex].tail =(priorityQueue[pIndex].tail + 1) % QUEUE_CAPACITY;
+
+    priorityQueue[pIndex].count++;
+    totalCount++;
+
+    // Notify a waiting worker
+    pthread_cond_signal(&notEmpty);
+
+    pthread_mutex_unlock(&lock);
+
+    return 1;
+}

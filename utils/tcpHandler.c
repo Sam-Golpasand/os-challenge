@@ -1,3 +1,5 @@
+#include <endian.h>
+
 #include "tcpHandler.h"
 #include <errno.h>
 #include <stdint.h>
@@ -14,6 +16,7 @@
 #include "schedulers/scheduler.h"
 
 #define CORE_COUNT 16
+#define CHUNK_SIZE 10000
 
 void *workerThread(void *arg) {
     (void)arg;
@@ -24,19 +27,70 @@ void *workerThread(void *arg) {
         int n = schedulerPop(batch, MAX_BATCH_SIZE);
 
         for (int i = 0; i < n; i++) {
-            uint64_t answer = 0;
 
-            // check the cache first, only crack the hash on a miss
-            int response = cacheLookup(batch[i].buffer, &answer);
-            if (response == 0) {
-                decrypt(batch[i].buffer, &answer);
-                cacheInsert(batch[i].buffer, answer);
+            uint64_t answer = 0;
+            Request *task = &batch[i];
+            int hit = 0;
+
+            // Initialize a new request
+            if (!task->started) {
+
+                uint64_t start;
+                uint64_t end;
+
+                memcpy(&start, task->buffer + 32, sizeof(start));
+                memcpy(&end, task->buffer + 40, sizeof(end));
+
+                task->next = be64toh(start);
+                task->started = 1;
+
+                // Check for a completed cache result
+                hit = cacheLookupReady(task->buffer, &answer);
+
+                // Validate the cached answer
+                hit = hit &&
+                      be64toh(answer) >= task->next &&
+                      be64toh(answer) < be64toh(end);
             }
 
-            send(batch[i].client, &answer, sizeof(answer), 0);
-            close(batch[i].client);
+            // Perform chunk-based processing
+            if (!hit) {
+
+                int result;
+
+                do {
+                    result = decryptChunk(
+                        task->buffer,
+                        &answer,
+                        &task->next,
+                        CHUNK_SIZE
+                    );
+
+                } while (result == 2 &&
+                         !schedulerTryPush(*task));
+
+                // Request has been returned to the queue
+                if (result == 2) {
+                    continue;
+                }
+
+                // Cache successful results
+                if (result == 0) {
+                    cacheInsert(task->buffer, answer);
+                } else {
+                    answer = 0;
+                }
+            }
+
+            // Send the completed answer
+            send(task->client, &answer, sizeof(answer), 0);
+
+            // Close the connection
+            close(task->client);
         }
     }
+
+    return NULL;
 }
 
 
@@ -128,6 +182,10 @@ int startServer(int port) {
         task.client = newSocket;
         memcpy(task.buffer, buffer, 49);
         task.priority = buffer[48];
+
+        // Initialize chunk processing
+        task.next = 0;
+        task.started = 0;
 
         schedulerPush(task);
     }

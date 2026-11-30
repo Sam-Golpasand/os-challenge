@@ -6,4 +6,6 @@
 int cacheLookup(uint8_t *hash, uint64_t *answer);
 void cacheInsert(uint8_t *hash, uint64_t answer);
 
+int cacheLookupReady(uint8_t *hash, uint64_t *answer);
+
 #endif

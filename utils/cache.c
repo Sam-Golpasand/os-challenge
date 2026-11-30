@@ -68,3 +68,22 @@ void cacheInsert(uint8_t *hash, uint64_t answer) {
     pthread_cond_broadcast(&cacheDone);
     pthread_mutex_unlock(&cacheLock);
 }
+
+int cacheLookupReady(uint8_t *hash, uint64_t *answer) {
+
+    pthread_mutex_lock(&cacheLock);
+
+    // Find the cache entry
+    int slot = findSlot(hash);
+
+    // Only accept completed cache entries
+    int found = slot >= 0 && cache[slot].state == 2;
+
+    if (found) {
+        *answer = cache[slot].answer;
+    }
+
+    pthread_mutex_unlock(&cacheLock);
+
+    return found;
+}
