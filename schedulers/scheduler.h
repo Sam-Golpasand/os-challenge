@@ -7,6 +7,10 @@ typedef struct {
     int client;
     uint8_t buffer[49];
     uint8_t priority;
+
+    uint64_t next;
+    int started;
+
 } Request;
 
 void schedulerInit();
@@ -14,6 +18,8 @@ void schedulerInit();
 void schedulerPush(Request request);
 
 int schedulerPop(Request *request, int batchSize);
+
+int schedulerTryPush(Request request);
 
 
 #endif
