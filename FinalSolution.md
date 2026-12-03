@@ -1,7 +1,7 @@
 # Final Report os-challenge
 
 This project has been carried out by:
-Albert Kirk - s___
+Albert Kirk - s256201
 Eyup Erman
 Hashim Khuraam - s____
 Magnus Dregheim

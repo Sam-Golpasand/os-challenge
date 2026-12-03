@@ -1,0 +1,6 @@
+#ifndef OS_CHALLENGE_JOBHANDLER_H
+#define OS_CHALLENGE_JOBHANDLER_H
+
+Request job(uint8_t buffer);
+
+#endif //OS_CHALLENGE_JOBHANDLER_H
