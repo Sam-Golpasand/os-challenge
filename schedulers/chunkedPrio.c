@@ -75,9 +75,9 @@ void schedulerPopChunk(Chunk *out) {
 
         out->job = job;
         out->low = job->next;
-        out->hi = job->next + size;
+        out->high = job->next + size;
 
-        job->next = out->hi;
+        job->next = out->high;
         job->outstanding++;
 
         // Nothing left to hand out, so the job leaves the queue.

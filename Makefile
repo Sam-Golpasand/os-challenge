@@ -20,7 +20,7 @@ else
 endif
 
 SCHED_SRC = schedulers/$(SCHED).c
-SRC       = main.c $(COMMON_SRC) $(HANDLER_SRC) $(DECRYPT_SRC) $(SCHED_SRC)
+SRC       = main.c main.c $(COMMON_SRC) $(DECRYPT_SRC) $(HANDLER_SRC) $(SCHED_SRC)
 
 OBJS = $(SRC:.c=.o)
 
