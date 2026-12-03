@@ -36,7 +36,7 @@ void *workerThread(void *arg) {
 
         // Test every number in the chunk (stops early if someone else found the answer).
         uint64_t answer = 0;
-        int rc = decryptChunk(job->hash, chunk.lo, chunk.hi, &job->found, &answer);
+        int rc = decryptChunk(job->hash, chunk.low, chunk.high, &job->found, &answer);
 
         // If we were the last worker on this job, we answer the client and clean up.
         if (schedulerChunkDone(&chunk, rc == 0, answer)) {

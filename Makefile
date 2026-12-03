@@ -8,9 +8,19 @@ SCHED ?= prio
 THREADS ?= 8
 CFLAGS += -DCORE_COUNT=$(THREADS)
 
-UTIL_SRC  = $(wildcard utils/*.c)
+COMMON_SRC = utils/cache.c
+
+# Select the matching handler and decryption implementation
+ifeq ($(SCHED),chunkedPrio)
+    HANDLER_SRC = utils/jobHandler.c
+    DECRYPT_SRC = utils/decryptChunk.c
+else
+    HANDLER_SRC = utils/tcpHandler.c
+    DECRYPT_SRC = utils/decrypt.c
+endif
+
 SCHED_SRC = schedulers/$(SCHED).c
-SRC       = main.c $(UTIL_SRC) $(SCHED_SRC)
+SRC       = main.c $(COMMON_SRC) $(HANDLER_SRC) $(DECRYPT_SRC) $(SCHED_SRC)
 
 OBJS = $(SRC:.c=.o)
 
