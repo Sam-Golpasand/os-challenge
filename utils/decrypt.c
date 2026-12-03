@@ -35,12 +35,14 @@ int decrypt(uint8_t *buffer, uint64_t *answer) {
         // check it the hash is correct, else continue
         if (memcmp(buffer, out, 32) == 0) {
 
+            // the client expects the answer the big-endian byte order so we convert it before returning
             *answer = htobe64(i);
             
             return 0;
             
         }
     }
+    // Nothing in the range matched, so the caller should not treat *answer as valid
     return 1;
     
 }

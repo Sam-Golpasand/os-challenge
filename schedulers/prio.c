@@ -8,10 +8,11 @@ typedef struct {
     Request queue[QUEUE_CAPACITY];
     int head;
     int tail;
+    // tracked separately because head == tail can mean either empty or full
     int count;
 } Queue;
 
-// Here we have index 0 to be a priority of 1 and 15 to be 16.
+// index 0 holds priority 1 and index 15 holds priority 16
 Queue priorityQueue[16];
 int totalCount;
 
@@ -38,6 +39,7 @@ void schedulerPush(Request request) {
     pthread_mutex_lock(&lock);
     
     while (priorityQueue[pIndex].count == QUEUE_CAPACITY) {
+        // the producer sleeps until a worker frees a slot
         pthread_cond_wait(&notFull, &lock);
     }
 
@@ -58,9 +60,11 @@ int schedulerPop(Request *out, int batchSize) {
     pthread_mutex_lock(&lock);
 
     while (totalCount == 0) {
+        // totalCount covers every priority level, so any push is enough to wake a worker
         pthread_cond_wait(&notEmpty, &lock);
     }
 
+        // higher index is higher priority, so scan from the top down and take the first queue with work
         for (int i = 15; i >= 0; i--) {
             if (priorityQueue[i].count > 0) {
                 out[0] = priorityQueue[i].queue[priorityQueue[i].head];

@@ -42,12 +42,7 @@ void *workerThread(void *arg) {
 
 int startServer(int port) {
 
-    // The serverFD is used for the initialization of the port. It is basically our setting for
-    // what port to use and listen on, and basically just waits for new connections.
-    // An important thing about serverFD is that it acts as an API between our program and the OS
-    // so we actually just use it like a pointer that tells the os what to do
-    // The NewSocket is the one we use for comunnication. When the serverFD sees a new connection
-    // incoming, we use an accept() function which creates a newSocket which will overwrite the one below
+    // Keep the listening socket separate from each client socket returned by accept().
     int serverFD, newSocket;
 
     struct sockaddr_in address;
@@ -60,8 +55,7 @@ int startServer(int port) {
     }
 
     int opt = 1;
-    // change the options for the socket
-    // The reason for the opt variable is that the function expects an address.
+    // Allow rebinding the port immediately after a server restart
     if ((setsockopt(serverFD, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt))) < 0) {
         perror("setsocketopt failed");
         exit(EXIT_FAILURE);
@@ -79,7 +73,8 @@ int startServer(int port) {
     }
 
     // Here we actually start to listen using the serverFD setting we have made.
-    // Note that the integer we give is the queue length accepted. If it surpasses 10 we deny them
+    // Note that the integer we give is the queue length accepted. If it surpasses 10000 we deny them
+    // but it is intentionally set so high that i don't expect we will hit it.
 
     if (listen(serverFD, 10000) < 0) {
         printf("Failed to listen");
@@ -106,8 +101,7 @@ int startServer(int port) {
 
         uint8_t buffer[49] = {0};
 
-        // Since read() function doesnt gaurentee all 49 bytes gets read, we have to add that
-        // safety ourselves. 
+        // TCP can deliver a request across multiple reads; enqueue only complete messages
         size_t total = 0;
         while (total < sizeof(buffer)) {
             ssize_t n = read(newSocket, buffer + total, sizeof(buffer) - total);
