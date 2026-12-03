@@ -1,9 +1,26 @@
-The project structure is basically a main file in the root, that is our main access point and a utils folder. The utils folder will hold the functions needed, so the `tcpHandler.c` which is in charge of opening the socket and the `decrypt.c` that actually cracks the hash. 
+# Project structure
 
-In regard to the `MakeFile`, we used wildcards to make development easier, where we just include everything inside the utils folder. We might change this in the future, for example if any of the experiments are too complex and will result in the utils folder becoming too convoluted. But so far it works well.
+The project structure is basically a main file in the root, which is our main access point, and two folders: `utils` and `schedulers`. The `utils` folder holds the functions needed by the server, like `tcpHandler.c`, which opens the socket and handles requests, and `decrypt.c`, which cracks the hash. The schedulers folder holds the different ways we can queue and choose requests and the `cache.c` for the cache logic.
 
-We also wanted to preface the `tcpHandler.c` with the fact that a lot of the boiler plate code has gotten inspiration from a youtube tutorial found [here](https://www.youtube.com/watch?v=set7R_bHG_k), with the required changes added by us. The group does, though, understand the tcp process and what tcp layers the code goes through. The `Makefile` was made by us but was copied and altered to fit this course. The original is from the course 02322 Machine oriented programming.
+Here is what the main files and folders do (made with AI):
+```text
+.
+├── main.c                    # Starts the server
+├── Makefile                  # Builds the server with the chosen scheduler
+├── utils/
+│   ├── tcpHandler.c/.h       # Opens the socket and handles incoming requests
+│   ├── decrypt.c/.h          # Cracks the hashes
+│   ├── cache.c/.h            # Stores answers so we can reuse them
+│   └── lonesha256.h          # SHA-256 functions
+├── schedulers/
+│   ├── scheduler.h           # Shared scheduler interface
+│   ├── fifo.c                # FIFO scheduler
+│   ├── fifo_batch.c          # FIFO scheduler that pops batches
+│   ├── prio.c                # Priority scheduler
+│   └── prio_batch.c          # Priority scheduler that pops batches
+```
 
-We did include the `lonesha256.h` in the utils file. This was done for local development reasons. I personally use a linux machine, so i didn't try to set up the vagrant VM until i wanted to test it. When i wanted to do so, I came accross so many difficulties, so it has actually not been tested in that enviourment. We will setup the test enviourment for the final submission. 
+In regard to the `Makefile`, we use a wildcard to include everything inside the `utils` folder, and then choose one scheduler implementation to build. The default is the priority scheduler. To try another one, run `make SCHED=fifo`, `make SCHED=fifo_batch`, or `make SCHED=prio_batch`. 
 
-If any libraries we aren't allowed to use is used, please let us know!
+A lot of the boilerplate code in `tcpHandler.c` was inspired by [this YouTube tutorial](https://www.youtube.com/watch?v=set7R_bHG_k), with the changes needed for our project added by us. The `Makefile` was also made by us and adapted from material from the 02322 Machine-oriented Programming course.
+
