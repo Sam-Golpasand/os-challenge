@@ -1,6 +1,6 @@
 #ifndef DECRYPTCHUNK_H
 #define DECRYPTCHUNK_H
 
-#endif //OS_CHALLENGE_DECRYPTCHUNK_H
+int decryptChunk(const uint8_t *hash, uint64_t lo, uint64_t hi, const int *stop, uint64_t *answer);
 
-int decryptChunk(uint8_t *buffer, uint64_t *answer, uint64_t *next, uint64_t limit);
+#endif

@@ -1,6 +1,7 @@
-#ifndef OS_CHALLENGE_JOBHANDLER_H
-#define OS_CHALLENGE_JOBHANDLER_H
+#ifndef JOBHANDLER_H
+#define JOBHANDLER_H
+#define TCP_DEFAULT_PORT 5050
 
-Request job(uint8_t buffer);
+int startServer(int port);
 
-#endif //OS_CHALLENGE_JOBHANDLER_H
+#endif

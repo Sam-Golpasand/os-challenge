@@ -1,7 +1,4 @@
-//
-// Created by Albi :0 on 03/12/2026.
-//
-#include "scheduler.h"
+#include "chunkScheduler.h"
 
 #include <pthread.h>
 
@@ -77,7 +74,7 @@ void schedulerPopChunk(Chunk *out) {
         uint64_t size = left > CHUNK_SIZE ? CHUNK_SIZE : left;
 
         out->job = job;
-        out->lo = job->next;
+        out->low = job->next;
         out->hi = job->next + size;
 
         job->next = out->hi;
