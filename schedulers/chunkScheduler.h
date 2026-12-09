@@ -20,7 +20,7 @@ typedef struct Job {
 
 typedef struct {
     Job *job;
-    uint64_t low;         // test numbers lo .. hi-1
+    uint64_t low;
     uint64_t high;
 } Chunk;
 
